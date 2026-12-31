@@ -419,5 +419,60 @@ gift.addEventListener('touchstart', (e) => { e.preventDefault(); burst(); }, { p
     }
   }, { once: true });
 </script>
+ <!-- ПОДСКАЗКА ПРО ЗВУК -->
+<div id="sound-hint" style="
+  position: fixed;
+  top: 20px;
+  right: 68px;
+  z-index: 9998;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-family: 'Comfortaa', sans-serif;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  white-space: nowrap;
+">
+  Включи звук ➔
+</div>
+
+<script>
+  (function() {
+    const hint = document.getElementById('sound-hint');
+    const cover = document.getElementById('card-cover');
+    const music = document.getElementById('bg-music');
+
+    function showSoundHint() {
+      // Если музыка уже играет (например, включилась от клика по обложке), подсказку можно не показывать или всё равно показать
+      setTimeout(() => {
+        hint.style.opacity = '1';
+        hint.style.transform = 'translateX(0)';
+
+        // Скрываем через 2 секунды
+        setTimeout(() => {
+          hint.style.opacity = '0';
+          hint.style.transform = 'translateX(10px)';
+          setTimeout(() => hint.remove(), 400);
+        }, 2000);
+      }, 300);
+    }
+
+    // Если есть обложка — ждем, пока её уберут, и тогда показываем стрелку на 2 секунды
+    if (cover) {
+      cover.addEventListener('click', showSoundHint, { once: true });
+      cover.addEventListener('touchend', showSoundHint, { once: true });
+    } else {
+      // Если обложки нет — показываем сразу при загрузке страницы
+      window.addEventListener('load', showSoundHint);
+    }
+  })();
+</script>
 </body>
 </html>
